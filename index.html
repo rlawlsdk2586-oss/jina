@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주얼리 | 독창적인 예술적 아트 피스</title>
+    <style>
+        /* 기본 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Roboto', sans-serif;
+            background-color: #0a0a0a; /* 진한 어두운 배경 */
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* 공통 레이아웃 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* 헤더 */
+        header {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            background-color: rgba(10, 10, 10, 0.95);
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        header .container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37; /* 골드 포인트 */
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background-color: #0d0d0d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        /* 메인 제품 이미지 영역 및 반짝임 */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000; /* 이미지 여백을 검정으로 채움 */
+            border-radius: 8px;
+            overflow: visible; /* 반짝임이 밖으로 나가도록 */
+        }
+
+        .hero-image-box {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-box img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            display: block;
+            /* 이미지의 밝은 부분(흰색 배경)을 투명하게 하거나 검정 배경과 동화시킴 */
+            mix-blend-mode: screen; 
+            filter: brightness(1.1) contrast(1.1) drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+        }
+
+        /* 반짝이는 입자 스타일 */
+        .sparkle-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #f1c40f, 0 0 20px #d4af37;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        @keyframes float-sparkle {
+            0% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(-20px) translateX(10px) scale(1);
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) translateX(-10px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 동적 기능 영역 */
+        .features-toggle {
+            background-color: #111;
+            text-align: center;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 15px 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        #feature-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease;
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+
+        #feature-content.show {
+            max-height: 800px;
+            padding: 40px 20px;
+            margin-top: 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        /* 후기 섹션 */
+        .reviews {
+            background-color: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: #161616;
+            padding: 30px;
+            border-radius: 5px;
+            border-left: 3px solid #d4af37;
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: #ccc;
+        }
+
+        .review-card span {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #888;
+        }
+
+        /* CTA 섹션 */
+        .cta-section {
+            text-align: center;
+            background: #111;
+            padding: 80px 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #d4af37;
+            color: #000;
+            padding: 18px 50px;
+            font-weight: bold;
+            border-radius: 2px;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            background: #f1c40f;
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 60px 0;
+            background: #050505;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-info h4 {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            header nav {
+                display: none;
+            }
+            .hero {
+                height: auto;
+                padding: 120px 0 60px;
+            }
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-image-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">JEWELRY ART</div>
+            <nav>
+                <ul>
+                    <li><a href="#intro">제품 소개</a></li>
+                    <li><a href="#features">기능 보기</a></li>
+                    <li><a href="#reviews">후기</a></li>
+                    <li><a href="https://example.com/qna">문의하기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="intro">
+        <div class="container">
+            <div class="hero-text">
+                <h1>ART PIECE<br><span>FOR YOU</span></h1>
+                <p>세상에 단 하나뿐인 독창적이고 예술적인 감각.<br>당신의 가치를 완성하는 주얼리를 만나보세요.</p>
+            </div>
+            <div class="hero-image-container" id="particleContainer">
+                <div class="hero-image-box">
+                    <!-- 흰색 여백은 mix-blend-mode와 검정 배경으로 제거 -->
+                    <img src="메인.png" alt="주얼리 메인 제품 이미지">
+                </div>
+                <!-- 스크립트로 생성될 반짝임 입자들 -->
+            </div>
+        </div>
+    </section>
+
+    <section class="features-toggle" id="features">
+        <div class="container">
+            <h2 class="section-title">Exclusive Service</h2>
+            <button class="toggle-btn" onclick="toggleFeatures()">기능 더보기</button>
+            
+            <div id="feature-content">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>Customizing</h3>
+                        <p>원석의 종류부터 세팅까지 본인의 취향에 맞춰 직접 디자인할 수 있습니다.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Virtual Fitting</h3>
+                        <p>AR 기술을 통해 가상으로 주얼리를 착용해보고 어울리는지 확인하세요.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Artist Collaboration</h3>
+                        <p>유명 현대 미술 작가들과의 협업으로 탄생한 리미티드 에디션을 제공합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Reviews</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <p>"주얼리를 직접 커스터마이징 할 수 있다는 점이 너무 매력적이에요. 가상 착용 기능 덕분에 실패 없는 선택을 했습니다."</p>
+                    <span>- 김** 고객님</span>
+                </div>
+                <div class="review-card">
+                    <p>"단순한 액세서리가 아니라 하나의 예술 작품을 몸에 지니는 기분입니다. 디자인이 정말 독특해요."</p>
+                    <span>- 이** 고객님</span>
+                </div>
+                <div class="review-card">
+                    <p>"문의 응대가 매우 빠르고 친절했습니다. 나만의 아트 피스를 갖게 되어 행복합니다."</p>
+                    <span>- 박** 고객님</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">당신만의 예술을 시작하세요</h2>
+            <p style="margin-bottom: 40px; color: #888;">지금 바로 문의하고 퍼스널 커스터마이징 상담을 받아보세요.</p>
+            <a href="https://example.com/qna" class="btn-primary">문의하기</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4>JEWELRY ART STUDIO</h4>
+                    <p>서울특별시 강남구 예술로 123</p>
+                    <p>대표 이메일: info@jewelryart.com</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Follow Us</h4>
+                    <p>Instagram / Pinterest / Behance</p>
+                </div>
+            </div>
+            <p style="margin-top: 40px; text-align: center;">&copy; 2026 Jewelry Art. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFeatures() {
+            const content = document.getElementById('feature-content');
+            const btn = document.querySelector('.toggle-btn');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                btn.textContent = '기능 더보기';
+            } else {
+                content.classList.add('show');
+                btn.textContent = '닫기';
+            }
+        }
+
+        // 반짝임 효과 강화 스크립트
+        function createEnhancedSparkles() {
+            const container = document.getElementById('particleContainer');
+            const particleCount = 40; // 입자 수 증가
+
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'sparkle-particle';
+                    
+                    // 초기 무작위 위치
+                    const startX = Math.random() * 80 + 10;
+                    const startY = Math.random() * 80 + 10;
+                    
+                    particle.style.left = startX + '%';
+                    particle.style.top = startY + '%';
+                    
+                    // 무작위 크기와 애니메이션 속도
+                    const size = Math.random() * 4 + 2 + 'px';
+                    particle.style.width = size;
+                    particle.style.height = size;
+                    
+                    const duration = Math.random() * 2 + 2 + 's';
+                    particle.style.animation = `float-sparkle ${duration} infinite ease-in-out`;
+                    particle.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    container.appendChild(particle);
+                }, i * 100);
+            }
+        }
+
+        window.onload = function() {
+            createEnhancedSparkles();
+        };
+    </script>
+</body>
+</html>
